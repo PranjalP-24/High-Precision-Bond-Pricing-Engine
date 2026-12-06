@@ -3,8 +3,8 @@
 - **Candidate Name**: `Pranjal Pandey`
 - **Institution Name**: `VIT Bhopal University`
 - **Roll Number**: `23BAI11001`
-- **GitHub Repository Link**: `https://github.com/PranjalP-24/yubi-challenge-p1`
-- **Target Commit Hash**: `4f06604973f8825c597eb59135bf88e67cabe3e1`
+- **GitHub Repository Link**: `https://github.com/PranjalP-24/High-Precision-Bond-Pricing-Engine`
+- **Target Commit Hash**: `28a15c88acd98cc787eabf4e201cdc9c308cddfd`
 
 ---
 

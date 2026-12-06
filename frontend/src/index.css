@@ -1,0 +1,168 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --void: #03050b;
+  --midnight: #070d1f;
+  --cyan: #22d3ee;
+  --violet: #8b5cf6;
+}
+
+@layer base {
+  html.dark { color-scheme: dark; }
+  html {
+    scroll-behavior: auto;
+  }
+  body {
+    @apply bg-slate-50 text-slate-900 dark:bg-[#03050b] dark:text-slate-100;
+    overflow-x: hidden;
+  }
+  ::selection {
+    background: rgba(34, 211, 238, 0.35);
+    color: #fff;
+  }
+  /* slim themed scrollbars */
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: rgba(34, 211, 238, 0.35) transparent;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Hide the native cursor only when the custom cursor is active (fine pointers). */
+html.has-custom-cursor,
+html.has-custom-cursor * {
+  cursor: none !important;
+}
+
+/* ---------- Atmosphere ---------- */
+.lab-bg {
+  background-color: var(--void);
+  background-image:
+    radial-gradient(60% 45% at 85% 0%, rgba(139, 92, 246, 0.16) 0%, rgba(3, 5, 11, 0) 70%),
+    radial-gradient(55% 45% at 8% 100%, rgba(34, 211, 238, 0.12) 0%, rgba(3, 5, 11, 0) 70%),
+    linear-gradient(180deg, #050914 0%, #03050b 100%);
+}
+
+.lab-grid {
+  background-image:
+    linear-gradient(rgba(34, 211, 238, 0.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(34, 211, 238, 0.045) 1px, transparent 1px);
+  background-size: 56px 56px;
+  mask-image: radial-gradient(ellipse at 50% 30%, #000 10%, transparent 75%);
+  -webkit-mask-image: radial-gradient(ellipse at 50% 30%, #000 10%, transparent 75%);
+}
+
+.scanlines::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.025) 0 1px, transparent 1px 3px);
+  mix-blend-mode: overlay;
+}
+
+/* ---------- Glass + tilt ---------- */
+.glass {
+  background: linear-gradient(145deg, rgba(14, 22, 48, 0.62), rgba(6, 10, 24, 0.5));
+  border: 1px solid rgba(148, 197, 255, 0.13);
+  backdrop-filter: blur(18px) saturate(140%);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+  box-shadow:
+    0 24px 60px -20px rgba(0, 0, 0, 0.75),
+    inset 0 1px 0 rgba(255, 255, 255, 0.07);
+}
+
+.tilt-card {
+  --rx: 0deg;
+  --ry: 0deg;
+  --mx: 50%;
+  --my: 50%;
+  position: relative;
+  transform: perspective(900px) rotateX(var(--rx)) rotateY(var(--ry));
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.3s, box-shadow 0.3s;
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+.tilt-card:hover {
+  border-color: rgba(34, 211, 238, 0.45);
+  box-shadow:
+    0 30px 70px -22px rgba(0, 0, 0, 0.85),
+    0 0 40px -8px rgba(34, 211, 238, 0.28),
+    inset 0 1px 0 rgba(255, 255, 255, 0.1);
+}
+/* cursor-following specular glare */
+.tilt-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.3s;
+  background: radial-gradient(260px circle at var(--mx) var(--my), rgba(103, 232, 249, 0.16), rgba(139, 92, 246, 0.06) 40%, transparent 70%);
+}
+.tilt-card:hover::before {
+  opacity: 1;
+}
+
+.text-gradient {
+  background: linear-gradient(100deg, #e6faff 0%, #67e8f9 40%, #a78bfa 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.neon-border {
+  position: relative;
+}
+.neon-border::after {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(135deg, rgba(34, 211, 238, 0.7), rgba(139, 92, 246, 0.2), rgba(34, 211, 238, 0.05));
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+@keyframes pulseDot {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.45; transform: scale(0.7); }
+}
+.pulse-dot {
+  animation: pulseDot 1.8s ease-in-out infinite;
+}
+
+@keyframes floaty {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+.floaty {
+  animation: floaty 6s ease-in-out infinite;
+}
+
+@keyframes sweep {
+  from { transform: translateX(-100%); }
+  to { transform: translateX(100%); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .floaty, .pulse-dot { animation: none; }
+  .tilt-card { transition: none; transform: none !important; }
+}
+
+/* Recharts tooltip tuned to the lab theme */
+.recharts-default-tooltip {
+  background: rgba(7, 13, 31, 0.92) !important;
+  border: 1px solid rgba(34, 211, 238, 0.3) !important;
+  border-radius: 10px !important;
+  backdrop-filter: blur(10px);
+}
